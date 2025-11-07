@@ -2,56 +2,56 @@ from collections import deque
 import heapq
 
 def load_map_from_file(map_fname):
+    # towns = {}
+    # roads = {}
+    
+    # with open(map_fname, "r") as f:
+    #     for line in f:
+    #         line = line.strip()
+    #         if not line:
+    #             continue
+            
+    #         # แทนที่ ',' ด้วย ';' แล้วค่อย split
+    #         parts = line.replace(",", ";").split(";")
+    #         base = parts[0].strip()
+            
+    #         if ":" not in base:
+    #             continue
+
+    #         base_name, coords = base.split(":", 1)
+    #         base_name = base_name.strip()
+    #         coords = coords.strip().split()
+            
+    #         # ถ้าเจอ 2 ค่า → คือ coordinates
+    #         if len(coords) == 2 and coords[0].isdigit() and coords[1].isdigit():
+    #             towns[base_name] = (int(coords[0]), int(coords[1]))
+    #         else:
+    #             # ถ้าไม่เจอพิกัด ให้เก็บ dummy
+    #             towns[base_name] = (0, 0)
+
+    #         if base_name not in roads:
+    #             roads[base_name] = {}
+
+    #         # parse connections
+    #         for conn in parts[1:]:
+    #             conn = conn.strip()
+    #             if not conn:
+    #                 continue
+    #             if ":" in conn:
+    #                 dest, dist = conn.split(":", 1)
+    #                 dest = dest.strip()
+    #                 dist = int(dist.strip())
+    #                 if dest not in roads:
+    #                     roads[dest] = {}
+    #                 roads[base_name][dest] = dist
+    #                 roads[dest][base_name] = dist  # bidirectional
+
+    #     return {"location": towns, "transit": roads}
+
     towns = {}
     roads = {}
     
-    with open(map_fname, "r") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            
-            # แทนที่ ',' ด้วย ';' แล้วค่อย split
-            parts = line.replace(",", ";").split(";")
-            base = parts[0].strip()
-            
-            if ":" not in base:
-                continue
-
-            base_name, coords = base.split(":", 1)
-            base_name = base_name.strip()
-            coords = coords.strip().split()
-            
-            # ถ้าเจอ 2 ค่า → คือ coordinates
-            if len(coords) == 2 and coords[0].isdigit() and coords[1].isdigit():
-                towns[base_name] = (int(coords[0]), int(coords[1]))
-            else:
-                # ถ้าไม่เจอพิกัด ให้เก็บ dummy
-                towns[base_name] = (0, 0)
-
-            if base_name not in roads:
-                roads[base_name] = {}
-
-            # parse connections
-            for conn in parts[1:]:
-                conn = conn.strip()
-                if not conn:
-                    continue
-                if ":" in conn:
-                    dest, dist = conn.split(":", 1)
-                    dest = dest.strip()
-                    dist = int(dist.strip())
-                    if dest not in roads:
-                        roads[dest] = {}
-                    roads[base_name][dest] = dist
-                    roads[dest][base_name] = dist  # bidirectional
-
-        return {"location": towns, "transit": roads}
-
-    towns = {}
-    roads = {}
-    
-    with open(map_fname, "r") as f:
+    with open("map_fname", "r") as f:
         for line in f:
             line = line.strip()
             if not line:
